@@ -28,3 +28,9 @@ How does the move behaves in regards to captures. Some moves may ignore this val
 * `move` : can move but cannot capture
 * `capture` : cannot move without capturing
 * `move_capture` (by default) : can move or can capture by replacement
+
+# Modifiers
+
+Modifiers are a special kind of move. Their name starts with `Mod` and must also have a `moves` attribute that contains more Moves (just like a Piece json does).
+
+A Modifier changes the behavior of all moves it contains, either by restricting their range or by adding particular actions, such as promotion.
