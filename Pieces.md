@@ -16,11 +16,11 @@ A standard piece json has the following form:
 
 # Values
 
-## Name
+## name
 
 The name of the piece in human readable form. This is used to find the image and to make human readable promotion choices for pawns.
 
-## Value
+## value
 
 A numerical evaluation of the piece, used by the AI. This can have decimal values. Currently, the orthodox pieces are valued at :
 * Pawn : 1.0
@@ -28,10 +28,10 @@ A numerical evaluation of the piece, used by the AI. This can have decimal value
 * Rook : 5.0
 * Queen : 9.0
 
-## Royal _(optional)_
+## royal _(optional)_
 
 True if the piece is royal, false (or exclude this property) otherwise. You cannot put your royal piece in check, and you loose if it is checkmated.
 
-## Moves
+## moves
 
 An array of different [[Moves]]. Check the appropriate page to know how to format them.
