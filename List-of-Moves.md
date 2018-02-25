@@ -1,0 +1,170 @@
+This is a list of all valid [[Moves]] types.
+
+# Generic movements
+
+The most generic movements.
+
+## Leaper
+
+Leaps in the same manner as an orthodox Knight, but with a configurable range. In Betza notation, this corresponds to `(far, near)`.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+
+## LeaperOrthogonal
+
+Leaps a specified number of cases in the orthogonal directions. In Betza notation, this corresponds to `(range, 0)`. A similar effect can be obtained with the Leaper type, but using this one is slightly more performance friendly.
+
+Attributes :
+* `range` : length of the leap
+
+## LeaperDiagonal
+
+Leaps a specified number of cases in the diagonal directions. In Betza notation, this corresponds to `(range, range)`. A similar effect can be obtained with the Leaper type, but using this one is slightly more performance friendly.
+
+Attributes :
+* `range` : length of the leap
+
+## Rider
+
+Makes consecutive leaps in the same manner as the Leaper type, staying in the same direction.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+
+## RiderCircular
+
+Makes consecutive leaps in the same manner as the Leaper type, turning 45° at every step. This is the type of move that the Rose from Ralph Betza's Chess on a Really Big Board uses.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+
+# Presets
+
+Those movements are simply shortcuts for common pieces movement.
+
+## Wazir
+
+Can step to any orthogonally adjacent square. In Betza notation, this corresponds to `W`.
+
+Equivalent to a LeaperOrthogonal with `range` 1.
+
+## Ferz
+
+Can step to any diagonally adjacent square In Betza notation, this corresponds to `F`.
+
+Equivalent to a LeaperDiagonal with `range` 1.
+
+## Dabbaba
+
+Can leap 2 cases in any orthogonal direction, ignoring intermediate pieces. In Betza notation, this corresponds to `D`.
+
+Equivalent to a LeaperOrthogonal with `range` 2.
+
+## Alfil
+
+Can leap 2 cases in any diagonal direction, ignoring intermediate pieces. In Betza notation, this corresponds to `A`.
+
+Equivalent to a LeaperDiagonal with `range` 2.
+
+## Knight
+
+Moves like an orthodox Knight, by leaping 2 cases in an orthogonal direction then 1 step perpendicular to that initial move. In Betza notation, this corresponds to `N`.
+
+Equivalent to a Leaper with `near` 1 and `far` 2.
+
+## King
+
+Can step to any adjacent square. In Betza notation, this corresponds to `K` or `WF`.
+
+Equivalent to using both Wazir and Ferz.
+
+## Rook
+
+Moves as an orthodox Rook, sliding any number of squares in any orthogonal direction. In Betza notation, this corresponds to `R`.
+
+Equivalent, but more performance friendly than using a Rider with `near` 0 and `far` 1.
+
+## Bishop
+
+Moves as an orthodox Bishop, sliding any number of squares in any diagonal direction. In Betza notation, this corresponds to `B`.
+
+Equivalent, but more performance friendly than using a Rider with `near` 1 and `far` 1.
+
+# Specialized movements
+
+Those movements are less reusable as they are much more specific.
+
+## Pawn
+
+Moves as an orthodox Pawn, 1 step forward without capturing or 1 step diagonally forward for capturing. On the first move, can slide a certain number of squares forward. When doing so, another Pawn may capture it en passant if eligible. Needs cleanup.
+
+Attributes :
+* `initialstep` _(optional)_ : amounts of additional steps the piece can make on its first move, defaults to 1, 0 disables this feature and en passant
+
+This move ignores the specified Mode.
+
+## Castle
+
+A Castle move. Needs cleanup.
+
+This move ignores the specified Mode.
+
+## Cannon
+
+Moves as a Cannon from Xiangqi, moving like a Rook but must jump over a single piece (friendly or enemy) along its path to capture. The jumped piece is unaffected.
+
+This move ignores the specified Mode.
+
+## Vao
+
+Moves as a diagonal Cannon from Xiangqi, moving like a Bishop but must jump over a single piece (friendly or enemy) along its path to capture. The jumped piece is unaffected.
+
+This move ignores the specified Mode.
+
+## Grasshopper
+
+Moves like a Queen, but only by hopping over the first encountered piece (friendly or enemy) along the way; landing right after the jumped piece. The jumped piece is unaffected.
+
+## Locust
+
+Similar to Grasshopper, but cannot jump over friendly pieces, cannot land on an occupied square, and captures the jumped piece.
+
+This move ignores the specified Mode.
+
+## Edgehog
+
+Moves like a Queen, but must either start or end its movement on a square on the edges of the board.
+
+## BishopReflecting
+
+Moves like a Bishop, but bounces off the edges of the board.
+
+## Advancer
+
+Moves like a Queen, but cannont land on an enemy piece. Instead, if the piece ends its movement a step away (in its current direction) from an enemy piece, that enemy piece is captured.
+
+This move ignores the specified Mode.
+
+# Modifiers
+
+Modifiers contains more moves (which can be other modifiers) in order to change their behavior. Their names all start with Mod.
+
+## ModPromotion
+
+When this piece reaches the last few rows, it may promote to any specified piece.
+
+Attributes :
+* `promoted` _(optional)_ : array of id (lowercase filename without extension) of the pieces it can change into when promoting, defaults to using the gamemode's promotion list
+* `rows` _(optional)_ : how many of the last rows cause a promotion (defaults to 1)
+
+## ModPromotionSingle
+
+When this piece reaches the last few rows, it promotes to the specified other piece.
+
+Attributes :
+* `promoted` : id (lowercase filename without extension) of the piece to change into when promoting
+* `rows` _(optional)_ : how many of the last rows cause a promotion (defaults to 1)
