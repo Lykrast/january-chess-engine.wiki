@@ -12,6 +12,14 @@ Attributes :
 * `near` : length of the short side of the leap
 * `far` : length of the long side of the leap
 
+## LeaperLame
+
+Moves in the same manner as a Xiangqi Horse, but with a configurable range. This does the same move as a Leaper, but instead of leaping over pieces it slides orthogonally then diagonally in order to make the full move, and thus can be blocked.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+
 ## LeaperOrthogonal
 
 Leaps a specified number of cases in the orthogonal directions. In Betza notation, this corresponds to `(range, 0)`. A similar effect can be obtained with the Leaper type, but using this one is slightly more performance friendly.
@@ -149,6 +157,12 @@ Moves like a Queen, but cannont land on an enemy piece. Instead, if the piece en
 
 This move ignores the specified Mode.
 
+## Withdrawer
+
+Moves like a Queen, but cannont land on an enemy piece. Instead, when moving away from an initially adjacent enemy piece, that piece is captured.
+
+This move ignores the specified Mode.
+
 # Modifiers
 
 Modifiers contains more moves (which can be other modifiers) in order to change their behavior. Their names all start with Mod.
@@ -168,3 +182,30 @@ When this piece reaches the last few rows, it promotes to the specified other pi
 Attributes :
 * `promoted` : id (lowercase filename without extension) of the piece to change into when promoting
 * `rows` _(optional)_ : how many of the last rows cause a promotion (defaults to 1)
+
+## MoveModifierRestriction
+
+Prevents this piece from ending its moves outside of a specified range. Note that the provided coordinates are for White, and that they are 0-indexed.
+
+Attributes :
+* `symmetry` _(optional)_ : one of the following values to determine how to mirror the bounds for black (defaults to `vertical`) :
+  * `none` : do not change the restriction for black
+  * `horizontal` : mirror along the y-axis
+  * `vertical` : mirror along the x-axis
+  * `central` : mirror along both axis
+* `xmin` _(optional)_ : the left-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
+* `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1
+* `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
+* `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
+
+## ModCaptureRoyal
+
+Prevent this piece from capturing a non-royal piece.
+
+## ModCaptureNonRoyal
+
+Prevent this piece from capturing a royal piece.
+
+## ModCoordinator
+
+When this piece ends its move, it captures enemy pieces at both intersections of orthogonal lines coming out of this piece and its friendly royal piece.
