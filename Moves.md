@@ -29,6 +29,18 @@ How does the move behaves in regards to captures. Some moves may ignore this val
 * `capture` : cannot move without capturing
 * `move_capture` (by default) : can move or can capture by replacement
 
+## direction _(optional)_
+
+In what directions can the move be performed. Some moves may ignore this value. If present, must either be a single value from the following list, or an array of values :
+* `ALL` (by default) : all directions
+* `FORWARD` : can move up for White and down for Black
+* `BACK` : can move down for White and up for Black
+* `LEFT` : can move left
+* `RIGHT` : can move right
+* `HORIZONTAL` : equivalent to `LEFT` and `RIGHT`
+* `VERTICAL` : equivalent to `FORWARD` and `BACK`
+
+
 # Modifiers
 
 Modifiers are a special kind of move. Their name starts with `Mod` and must also have a `moves` attribute that contains more Moves (just like a Piece json does).
