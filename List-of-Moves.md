@@ -50,6 +50,8 @@ Attributes :
 * `near` : length of the short side of the leap
 * `far` : length of the long side of the leap
 
+This move ignores the specified Direction.
+
 # Presets
 
 Those movements are simply shortcuts for common pieces movement.
@@ -162,6 +164,13 @@ This move ignores the specified Mode.
 Moves like a Queen, but cannont land on an enemy piece. Instead, when moving away from an initially adjacent enemy piece, that piece is captured.
 
 This move ignores the specified Mode.
+
+## Checkers
+
+Moves like a Checkers piece, which is a single step diagonally when not capturing, and leaping over an enemy piece a single diagonal step away by landing on an empty square right after it. The piece may then continue chaining as many capturing moves as possible as long as they are legal.
+
+Attributes :
+* `longestonly` _(optional)_ : if false, the piece may stop at any point during a chain capture, if true (by default) then it cannot stop during a chain capture if it could continue
 
 # Modifiers
 
