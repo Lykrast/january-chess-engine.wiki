@@ -12,6 +12,22 @@ Attributes :
 * `near` : length of the short side of the leap
 * `far` : length of the long side of the leap
 
+## LeaperNarrow
+
+Leaps in the same manner as an orthodox Knight on the most vertical moves, but with a configurable range. In Betza notation, this corresponds to `fb(far, near)`.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+
+## LeaperWide
+
+Leaps in the same manner as an orthodox Knight on the most horizontal moves, but with a configurable range. In Betza notation, this corresponds to `lr(far, near)`.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+
 ## LeaperLame
 
 Moves in the same manner as a Xiangqi Horse, but with a configurable range. This does the same move as a Leaper, but instead of leaping over pieces it slides orthogonally then diagonally in order to make the full move, and thus can be blocked.
