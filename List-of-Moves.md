@@ -68,6 +68,27 @@ Attributes :
 
 This move ignores the specified Direction.
 
+## RiderBent
+
+Makes an initial leap, then continue as a Rider in the same direction using another leap.
+
+Attributes :
+* `ridemode` _(optional)_ : indicate how to alternate between the leaps, can have 2 values (defaults to `continue`) :
+  * `continue` : start with the first leap then ride with the second
+  * `alternate` : alternate between the first and the second leap in the same direction, starting with the first
+* `firstnear` : length of the short side of the first leap
+* `firstfar` : length of the long side of the first leap
+* `secondnear` : length of the short side of the second leap
+* `secondfar` : length of the long side of the second leap
+
+## RiderCrooked
+
+Makes consecutive leaps in the same manner as the Leaper type, but alternates how it moves at each step. May need cleaning up.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+
 # Presets
 
 Those movements are simply shortcuts for common pieces movement.
