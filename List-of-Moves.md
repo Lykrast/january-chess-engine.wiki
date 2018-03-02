@@ -55,6 +55,7 @@ Attributes :
 Makes consecutive leaps in the same manner as the Leaper type, staying in the same direction.
 
 Attributes :
+* `max` _(optional)_ : maximum number of leaps in each direction, negative number meaning unlimited (defaults to -1)
 * `near` : length of the short side of the leap
 * `far` : length of the long side of the leap
 
@@ -133,11 +134,17 @@ Equivalent to using both Wazir and Ferz.
 
 Moves as an orthodox Rook, sliding any number of squares in any orthogonal direction. In Betza notation, this corresponds to `R`.
 
+Attributes :
+* `max` _(optional)_ : maximum number of steps in each direction, negative number meaning unlimited (defaults to -1)
+
 Equivalent, but more performance friendly than using a Rider with `near` 0 and `far` 1.
 
 ## Bishop
 
 Moves as an orthodox Bishop, sliding any number of squares in any diagonal direction. In Betza notation, this corresponds to `B`.
+
+Attributes :
+* `max` _(optional)_ : maximum number of steps in each direction, negative number meaning unlimited (defaults to -1)
 
 Equivalent, but more performance friendly than using a Rider with `near` 1 and `far` 1.
 
