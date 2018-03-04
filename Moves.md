@@ -43,6 +43,12 @@ In what directions can the move be performed. Some moves may ignore this value. 
 
 # Modifiers
 
-Modifiers are a special kind of move. Their name starts with `Mod` and must also have a `moves` attribute that contains more Moves (just like a Piece json does).
+Modifiers are a special kind of move. Their name start with `Mod` and must also have a `moves` attribute that contains more Moves (just like a Piece json does).
 
 A Modifier changes the behavior of all moves it contains, either by restricting their range or by adding particular actions, such as promotion.
+
+# Conditions
+
+Conditions are another special kind of move. Their name start with `Cond` and they contain either a `true` or `false` attribute (or both) that contains more moves, similarly to Modifiers.
+
+Conditions will use all moves inside their `true` field when a certain condition is fulfilled, or use the ones in their `false` field when it isn't. This can be used, for example, to make initial moves similar to a Pawn's.
