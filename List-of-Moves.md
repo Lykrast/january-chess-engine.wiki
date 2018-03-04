@@ -216,6 +216,12 @@ Moves like a Checkers piece, which is a single step diagonally when not capturin
 Attributes :
 * `longestonly` _(optional)_ : if false, the piece may stop at any point during a chain capture, if true (by default) then it cannot stop during a chain capture if it could continue
 
+## Long Leaper
+
+Moves like a Queen, but cannont land on an enemy piece. Instead, if the square directly after an enemy piece, it can leap over and capture it before continuing its move as normal. It may chain as many captures as possible as long as there's an empty square after each capture enemy piece.
+
+This move ignores the specified Mode.
+
 # Modifiers
 
 Modifiers contains more moves (which can be other modifiers) in order to change their behavior. Their names all start with Mod.
