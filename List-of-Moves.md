@@ -269,6 +269,14 @@ Prevent this piece from capturing a royal piece.
 
 When this piece ends its move, it captures enemy pieces at both intersections of orthogonal lines coming out of this piece and its friendly royal piece.
 
+## ModCapricorn
+
+When this piece ends its move, it captures all enemy pieces adjacent to its landing location (both orthogonally and diagonally).
+
+## ModSwap
+
+Instead of capturing by replacement, this piece swaps position with what it lands on.
+
 # Conditions
 
 Conditions contains more moves (which can be other conditions or modifiers) in 2 separate groups. When the condition they test for is fulfilled, they use the moves in their `true` field, and when it isn't they use the `false` ones. Their names all start with Cond.
