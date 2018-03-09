@@ -242,7 +242,7 @@ Attributes :
 * `promoted` : id (lowercase filename without extension) of the piece to change into when promoting
 * `rows` _(optional)_ : how many of the last rows cause a promotion (defaults to 1)
 
-## MoveModifierRestriction
+## ModRestriction
 
 Prevents this piece from ending its moves outside of a specified range. Note that the provided coordinates are for White, and that they are 0-indexed.
 
@@ -256,6 +256,7 @@ Attributes :
 * `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1
 * `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
+* `inverty` _(optional)_ : if true, then prevent the piece from entering the area rather than preventing it from leaving
 
 ## ModCaptureRoyal
 
@@ -284,3 +285,18 @@ Conditions contains more moves (which can be other conditions or modifiers) in 2
 ## CondVirgin
 
 Evaluates to true if this is the piece's first move.
+
+## CondRestriction
+
+Evaluates to true if the piece is inside a specified range. Note that the provided coordinates are for White, and that they are 0-indexed.
+
+Attributes :
+* `symmetry` _(optional)_ : one of the following values to determine how to mirror the bounds for black (defaults to `vertical`) :
+  * `none` : do not change the restriction for black
+  * `horizontal` : mirror along the y-axis
+  * `vertical` : mirror along the x-axis
+  * `central` : mirror along both axis
+* `xmin` _(optional)_ : the left-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
+* `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1
+* `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
+* `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
