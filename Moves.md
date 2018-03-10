@@ -25,9 +25,15 @@ What type of move this is. Refer to the [[List of Moves]] for what is possible. 
 ## mode _(optional)_
 
 How does the move behaves in regards to captures. Some moves may ignore this value. If present, must be one of the following :
-* `move` : can move but cannot capture
-* `capture` : cannot move without capturing
-* `move_capture` (by default) : can move or can capture by replacement
+* `MOVE` : can move to an empty square but can't capture
+* `CAPTURE` : can move to a square occupied by an enemy piece, capturing it by replacement
+* `MOVE_CAPTURE` (by default) : can move to an empty square or a square occupied by an enemy piece, capturing it by replacement
+* `CAPTURE_FRIENDLY` : can move to a square occupied by a friendly piece, capturing it by replacement
+* `CAPTURE_BOTH` : can move to a square occupied by a piece of any side, capturing it by replacement
+* `MOVE_CAPTURE_FRIENDLY` : can move to an empty square or a square occupied by a friendly piece, capturing it by replacement
+* `MOVE_CAPTURE_BOTH` : can move to an empty square or a square occupied by a piece of any side, capturing it by replacement
+
+Note: capturing a friendly royal piece is considered the same way as making a move that would put it in check, making it often illegal
 
 ## direction _(optional)_
 
