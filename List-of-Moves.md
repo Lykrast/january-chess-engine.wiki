@@ -228,6 +228,8 @@ Modifiers contains more moves (which can be other modifiers) in order to change 
 
 ## ModPromotion
 
+**NOTE: outdated information on rows, now uses a sided area with the symmetry inverted**
+
 When this piece reaches the last few rows, it may promote to any specified piece.
 
 Attributes :
@@ -235,6 +237,8 @@ Attributes :
 * `rows` _(optional)_ : how many of the last rows cause a promotion (defaults to 1)
 
 ## ModPromotionSingle
+
+**NOTE: outdated information on rows, now uses a sided area with the symmetry inverted**
 
 When this piece reaches the last few rows, it promotes to the specified other piece.
 
