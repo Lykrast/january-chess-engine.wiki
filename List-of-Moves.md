@@ -228,23 +228,35 @@ Modifiers contains more moves (which can be other modifiers) in order to change 
 
 ## ModPromotion
 
-**NOTE: outdated information on rows, now uses a sided area with the symmetry inverted**
-
 When this piece reaches the last few rows, it may promote to any specified piece.
 
 Attributes :
 * `promoted` _(optional)_ : array of id (lowercase filename without extension) of the pieces it can change into when promoting, defaults to using the gamemode's promotion list
-* `rows` _(optional)_ : how many of the last rows cause a promotion (defaults to 1)
+* `symmetry` _(optional)_ : one of the following values to determine how to mirror the area for **white** (defaults to `vertical`) :
+  * `none` : do not change the restriction for black
+  * `horizontal` : mirror along the y-axis
+  * `vertical` : mirror along the x-axis
+  * `central` : mirror along both axis
+* `xmin` _(optional)_ : the left-most file/column of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `xmax` _(optional)_ : the right-most file/column of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `ymin` _(optional)_ : the bottom-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `ymax` _(optional)_ : the top-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
 
 ## ModPromotionSingle
-
-**NOTE: outdated information on rows, now uses a sided area with the symmetry inverted**
 
 When this piece reaches the last few rows, it promotes to the specified other piece.
 
 Attributes :
 * `promoted` : id (lowercase filename without extension) of the piece to change into when promoting
-* `rows` _(optional)_ : how many of the last rows cause a promotion (defaults to 1)
+* `symmetry` _(optional)_ : one of the following values to determine how to mirror the area for **white** (defaults to `vertical`) :
+  * `none` : do not change the restriction for black
+  * `horizontal` : mirror along the y-axis
+  * `vertical` : mirror along the x-axis
+  * `central` : mirror along both axis
+* `xmin` _(optional)_ : the left-most file/column of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `xmax` _(optional)_ : the right-most file/column of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `ymin` _(optional)_ : the bottom-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `ymax` _(optional)_ : the top-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
 
 ## ModRestriction
 
@@ -257,7 +269,7 @@ Attributes :
   * `vertical` : mirror along the x-axis
   * `central` : mirror along both axis
 * `xmin` _(optional)_ : the left-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
-* `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1
+* `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `inverty` _(optional)_ : if true, then prevent the piece from entering the area rather than preventing it from leaving
@@ -301,6 +313,6 @@ Attributes :
   * `vertical` : mirror along the x-axis
   * `central` : mirror along both axis
 * `xmin` _(optional)_ : the left-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
-* `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1
+* `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
