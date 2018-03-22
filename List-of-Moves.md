@@ -90,6 +90,12 @@ Attributes :
 * `near` : length of the short side of the leap
 * `far` : length of the long side of the leap
 
+## Teleport
+
+Moves to any square on the board. It is highly recommended to gate this behind restrictions or to make it non capturing for any practical application.
+
+This move ignores the specified Direction.
+
 # Presets
 
 Those movements are simply shortcuts for common pieces movement.
@@ -164,6 +170,10 @@ This move ignores the specified Mode.
 ## Castle
 
 A Castle move. Needs cleanup.
+
+Attributes :
+* `leftdistance` _(optional)_ : how many squares will the piece move when castling to the left, -1 will scale according to the board's size (defaults to -1)
+* `rightdistance` _(optional)_ : how many squares will the piece move when castling to the right, -1 will scale according to the board's size (defaults to -1)
 
 This move ignores the specified Mode.
 
