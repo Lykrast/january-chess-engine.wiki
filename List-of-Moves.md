@@ -282,7 +282,7 @@ Attributes :
 * `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
-* `inverty` _(optional)_ : if true, then prevent the piece from entering the area rather than preventing it from leaving
+* `invert` _(optional)_ : if true, then prevent the piece from entering the area rather than preventing it from leaving
 
 ## ModCaptureRoyal
 
@@ -303,6 +303,18 @@ When this piece ends its move, it captures all enemy pieces adjacent to its land
 ## ModSwap
 
 Instead of capturing by replacement, this piece swaps position with what it lands on.
+
+## ModMagnetic
+
+When this piece ends its move, the nearest piece in each orthogonal direction (rook move) is either attracted next to the moving piece or repelled in the same direction, stopping at the edge of the board or on another unit.
+
+Attributes :
+* `friendly` : one of the following values to determine what behavior to apply to friendly pieces :
+  * `none` : piece is unaffected, but can still block the effect
+  * `repel` : piece is repelled
+  * `attract` : piece is attracted
+* `enemy` _(optional)_ : same as `friendly` but for enemy pieces
+* `affectroyal` _(optional)_ : if false, royal pieces are not affected but they can still block the effect (defaults to `true`)
 
 # Conditions
 
