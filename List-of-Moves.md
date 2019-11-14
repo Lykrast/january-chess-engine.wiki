@@ -96,6 +96,86 @@ Moves to any square on the board. It is highly recommended to gate this behind r
 
 This move ignores the specified Direction.
 
+## LeaperCylinder
+
+Leaps in the same manner as an orthodox Knight with a configurable range, but wraps around the board as if it were a cylinder. In Betza notation, this corresponds to `o(far, near)`.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+* `wrap` _(optional)_ : one of the following values to determine which edges of the board wrap (defaults to `horizontal`) :
+  * `horizontal` : board wraps horizontally (left side with right side)
+  * `vertical` : board wraps vertically (bottom side with top side)
+  * `both` : board wraps on all sides
+
+## LeaperNarrowCylinder
+
+Leaps in the same manner as an orthodox Knight on the most vertical moves with a configurable range, but wraps around the board as if it were a cylinder. In Betza notation, this corresponds to `ofb(far, near)`.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+* `wrap` _(optional)_ : one of the following values to determine which edges of the board wrap (defaults to `horizontal`) :
+  * `horizontal` : board wraps horizontally (left side with right side)
+  * `vertical` : board wraps vertically (bottom side with top side)
+  * `both` : board wraps on all sides
+
+## LeaperWideCylinder
+
+Leaps in the same manner as an orthodox Knight on the most horizontal moves with a configurable range, but wraps around the board as if it were a cylinder. In Betza notation, this corresponds to `olr(far, near)`.
+
+Attributes :
+* `near` : length of the short side of the leap
+* `far` : length of the long side of the leap
+* `wrap` _(optional)_ : one of the following values to determine which edges of the board wrap (defaults to `horizontal`) :
+  * `horizontal` : board wraps horizontally (left side with right side)
+  * `vertical` : board wraps vertically (bottom side with top side)
+  * `both` : board wraps on all sides
+
+## LeaperOrthogonalCylinder
+
+Leaps a specified number of cases in the orthogonal directions, but wraps around the board as if it were a cylinder. In Betza notation, this corresponds to `o(range, 0)`. A similar effect can be obtained with the LeaperCylinder type, but using this one is slightly more performance friendly.
+
+Attributes :
+* `range` : length of the leap
+* `wrap` _(optional)_ : one of the following values to determine which edges of the board wrap (defaults to `horizontal`) :
+  * `horizontal` : board wraps horizontally (left side with right side)
+  * `vertical` : board wraps vertically (bottom side with top side)
+  * `both` : board wraps on all sides
+
+## LeaperDiagonalCylinder
+
+Leaps a specified number of cases in the diagonal directions, but wraps around the board as if it were a cylinder. In Betza notation, this corresponds to `o(range, range)`. A similar effect can be obtained with the LeaperCylinder type, but using this one is slightly more performance friendly.
+
+Attributes :
+* `range` : length of the leap
+* `wrap` _(optional)_ : one of the following values to determine which edges of the board wrap (defaults to `horizontal`) :
+  * `horizontal` : board wraps horizontally (left side with right side)
+  * `vertical` : board wraps vertically (bottom side with top side)
+  * `both` : board wraps on all sides
+
+## RookCylinder
+
+Moves as an orthodox Rook, sliding any number of squares in any orthogonal direction, but wraps around the board as if it were a cylinder. In Betza notation, this corresponds to `oR`.
+
+Attributes :
+* `max` _(optional)_ : maximum number of steps in each direction, negative number meaning unlimited (defaults to -1)
+* `wrap` _(optional)_ : one of the following values to determine which edges of the board wrap (defaults to `horizontal`) :
+  * `horizontal` : board wraps horizontally (left side with right side)
+  * `vertical` : board wraps vertically (bottom side with top side)
+  * `both` : board wraps on all sides
+
+## BishopCylinder
+
+Moves as an orthodox Bishop, sliding any number of squares in any diagonal direction, but wraps around the board as if it were a cylinder. In Betza notation, this corresponds to `oB`.
+
+Attributes :
+* `max` _(optional)_ : maximum number of steps in each direction, negative number meaning unlimited (defaults to -1)
+* `wrap` _(optional)_ : one of the following values to determine which edges of the board wrap (defaults to `horizontal`) :
+  * `horizontal` : board wraps horizontally (left side with right side)
+  * `vertical` : board wraps vertically (bottom side with top side)
+  * `both` : board wraps on all sides
+
 # Presets
 
 Those movements are simply shortcuts for common pieces movement.
@@ -315,6 +395,14 @@ Attributes :
   * `attract` : piece is attracted
 * `enemy` _(optional)_ : same as `friendly` but for enemy pieces
 * `affectroyal` _(optional)_ : if false, royal pieces are not affected but they can still block the effect (defaults to `true`)
+
+## ModSuicide
+
+Removes the piece after it captures something by replacement. This only works if the piece didn't move right after.
+
+## ModIgui
+
+After a capture by replacement, moves the piece back to where it captured from. This only works if the piece didn't move right after.
 
 # Conditions
 
