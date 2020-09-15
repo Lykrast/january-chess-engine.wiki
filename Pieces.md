@@ -18,7 +18,11 @@ A standard piece json has the following form:
 
 ## name
 
-The name of the piece in human readable form. This is used to find the image and to make human readable promotion choices for pawns.
+The name of the piece in human readable form. This is used to make human readable promotion choices for pawns.
+
+## icon
+
+The base name for the piece's icon. Both files must be named `<icon>_w.png` and `<icon>_b.png`.
 
 ## value
 
