@@ -8,6 +8,10 @@ The goal is always to checkmate the opponent's royal piece(s) if they have any, 
 
 The name of the gamemode in human readable form. This is what is displayed in the gamemode selection screen.
 
+## description
+
+A description of the gamemode. If unspecified, defaults to "No description."
+
 ## width
 
 Width of the board.
