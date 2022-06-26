@@ -20,6 +20,18 @@ Width of the board.
 
 Height of the board.
 
+## lines
+
+An array of optional cosmetic lines to draw on the board. They don't have any gameplay implication, but can help player remember restrictions, like the citadel and river in Xiangqi.
+
+Each element must be an array with 4 integers, with in order:
+* x starting coordinate
+* y starting coordinate
+* x ending coordinate
+* y ending coordinate
+
+Unlike other coordinates, those are the top left corners of squares instead of actual squares. `0,0` is the top left corner of the board, `1,2` is the top left corner of the square that is second to the right and third from the top.
+
 ## pieces
 
 An array of different placements of [[Pieces]]. Each is an object with the following attributes:
