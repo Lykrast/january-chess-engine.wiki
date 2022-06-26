@@ -331,6 +331,7 @@ Attributes :
 * `xmax` _(optional)_ : the right-most file/column of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
 * `ymin` _(optional)_ : the bottom-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `invert` _(optional)_ : if true inverts the area, the piece promotes outside of it instead of inside (defaults to false)
 
 ## ModPromotionSingle
 
@@ -347,6 +348,7 @@ Attributes :
 * `xmax` _(optional)_ : the right-most file/column of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
 * `ymin` _(optional)_ : the bottom-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line of the promotion zone for black, or -1 to not bound in that direction (defaults to -1)
+* `invert` _(optional)_ : if true inverts the area, the piece promotes outside of it instead of inside (defaults to false)
 
 ## ModRestriction
 
@@ -362,7 +364,7 @@ Attributes :
 * `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
-* `invert` _(optional)_ : if true, then prevent the piece from entering the area rather than preventing it from leaving
+* `invert` _(optional)_ : if true inverts the area, preventing the piece from entering the area rather than from leaving (defaults to false)
 
 ## ModCaptureRoyal
 
@@ -426,3 +428,4 @@ Attributes :
 * `xmax` _(optional)_ : the right-most file/column this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymin` _(optional)_ : the bottom-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
 * `ymax` _(optional)_ : the top-most rank/line this piece can reach, or -1 to not bound in that direction (defaults to -1)
+* `invert` _(optional, ignorable)_ : if true inverts the true and false value by inverting the area (defaults to false)
