@@ -36,6 +36,10 @@ A numerical evaluation of the piece, used by the AI. This can have decimal value
 
 True if the piece is royal, false (or exclude this property) otherwise. You cannot put your royal piece in check, and you loose if it is checkmated.
 
+## immobilizer _(optional)_
+
+True gives the pieces the property of the Immobilizer from Ultima: adjacent enemy pieces are unable to move. Currently very ad hoc but does the trick enough.
+
 ## moves
 
 An array of different [[Moves]]. Check the appropriate page to know how to format them.
