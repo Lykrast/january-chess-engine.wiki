@@ -273,6 +273,8 @@ This move ignores the specified Mode.
 
 Moves like a Queen, but only by hopping over the first encountered piece (friendly or enemy) along the way; landing right after the jumped piece. The jumped piece is unaffected.
 
+* `max` _(optional)_ : maximum number of leaps in each direction, negative number meaning unlimited (defaults to -1)
+
 ## Locust
 
 Similar to Grasshopper, but cannot jump over friendly pieces, cannot land on an occupied square, and captures the jumped piece.
