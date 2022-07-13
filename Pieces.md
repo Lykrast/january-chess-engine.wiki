@@ -51,5 +51,8 @@ An array of, or one hint to help the AI decide how to develop this piece. Any of
 * `OCCUPY_CENTER`: try to occupy the middle of the board: +0.2 to -0.2 based on distance to the center.
 * `OCCUPY_CENTER_SOFT`: try to occupy the middle of the board, but less aggressively: up to +0.1 when near the center.
 * `AVOID_BORDERS`: try to avoid the borders of the board: -0.2 on a corner, -0.1 on the border.
+* `OCCUPY_CENTER_RANKS`: try to occupy the middle ranks of the board, useful for cylindrical pieces: +0.2 to -0.2 based on distance to the center.
+* `OCCUPY_CENTER_RANKS_SOFT`: try to occupy the middle ranks of the board, but less aggressively, useful for cylindrical pieces: up to +0.1 when near the center.
+* `AVOID_BORDERS_RANKS`: try to avoid the vertical borders of the board, useful for cylindrical pieces: -0.1 on the border.
 * `PUSH_PROMOTION`: try to push this piece to the other side of the board, mostly for pawns: up to +0.5 as the end approaches.
 * `PUSH_CENTER`: meant to be used with `PUSH_PROMOTION`, try to aggressively push this piece to the other side of the board if it's in the center: -0.8 to +0.3 based on distance.
