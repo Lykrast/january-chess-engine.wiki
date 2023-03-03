@@ -28,6 +28,10 @@ The base name for the piece's icon. Both files must be named `<icon>_w.png` and 
 
 True if the piece is royal, false (or exclude this property) otherwise. You cannot put your royal piece in check, and you loose if it is checkmated.
 
+## capturable _(optional)_
+
+Whether the piece can be captured or not. Can be `ALWAYS` (is capturable, default value), `BY_ROYAL` (only royal pieces can capture it), or `NEVER` (can't be captured).
+
 ## immobilizer _(optional)_
 
 True gives the pieces the property of the Immobilizer from Ultima: adjacent enemy pieces are unable to move. Currently very ad hoc but does the trick enough.
