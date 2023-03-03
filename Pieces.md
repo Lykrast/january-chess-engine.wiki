@@ -36,6 +36,10 @@ Whether the piece can be captured or not. Can be `ALWAYS` (is capturable, defaul
 
 True gives the pieces the property of the Immobilizer from Ultima: adjacent enemy pieces are unable to move. Currently very ad hoc but does the trick enough.
 
+## shielder _(optional)_
+
+True gives the pieces the property of the Shield from Fugue: adjacent friendly pieces can't be captured. Currently very ad hoc but does the trick enough.
+
 ## moves
 
 An array of different [[Moves]]. Check the appropriate page to know how to format them.
