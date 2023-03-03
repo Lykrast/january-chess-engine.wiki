@@ -408,6 +408,10 @@ Removes the piece after it captures something by replacement. This only works if
 
 After a capture by replacement, moves the piece back to where it captured from. This only works if the piece didn't move right after.
 
+## ModNemesis
+
+Only allow movements that reduce manhattan distance to an enemy royal piece.
+
 # Conditions
 
 Conditions contains more moves (which can be other conditions or modifiers) in 2 separate groups. When the condition they test for is fulfilled, they use the moves in their `true` field, and when it isn't they use the `false` ones. Their names all start with Cond.
